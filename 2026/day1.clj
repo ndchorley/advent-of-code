@@ -20,24 +20,27 @@
 (defn just-the-ids [ids-and-counts]
   (map the-id ids-and-counts))
 
-(defn top-3-ids-by-count [ids-and-counts]
+(defn sort-them-by-count [ids-and-counts]
   (->>
    (into [] ids-and-counts)
-   (sort-by the-count)
-   (take-last 3)
-   (just-the-ids)))
+   (sort-by the-count)))
+
+(defn top-3 [ids]
+  (take-last 3 ids))
 
 (defn multiply-them [ids]
   (apply * ids))
 
-(let [ids-and-counts
+(let [ids-sorted
       (->>
        (ids-in "input")
-       (count-how-many-times-each-one-appears))
+       (count-how-many-times-each-one-appears)
+       (sort-them-by-count)
+       (just-the-ids))
 
       part-1
       (->>
-       ids-and-counts
-       (top-3-ids-by-count)
+       ids-sorted
+       (top-3)
        (multiply-them))]
   part-1)
