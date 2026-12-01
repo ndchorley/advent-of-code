@@ -30,8 +30,14 @@
 (defn multiply-them [ids]
   (apply * ids))
 
-(->>
- (ids-in "input")
- (count-how-many-times-each-one-appears)
- (top-3-ids-by-count)
- (multiply-them))
+(let [ids-and-counts
+      (->>
+       (ids-in "input")
+       (count-how-many-times-each-one-appears))
+
+      part-1
+      (->>
+       ids-and-counts
+       (top-3-ids-by-count)
+       (multiply-them))]
+  part-1)
