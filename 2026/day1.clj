@@ -1,9 +1,10 @@
+(defn to-int [id-string]
+  (Integer/parseInt id-string))
+
 (defn ids-in [file-name]
   (->>
    (read-lines file-name)
-   (map
-    (fn [id-string]
-      (Integer/parseInt id-string)))))
+   (map to-int)))
 
 (defn increment-count [counts id]
   (if-not (contains? counts id)
