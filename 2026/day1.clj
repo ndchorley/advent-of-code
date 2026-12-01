@@ -28,6 +28,9 @@
 (defn top-3 [ids]
   (take-last 3 ids))
 
+(defn bottom-3 [ids]
+  (take 3 ids))
+
 (defn multiply-them [ids]
   (apply * ids))
 
@@ -42,5 +45,12 @@
       (->>
        ids-sorted
        (top-3)
+       (multiply-them))
+
+      part-2
+      (->>
+       ids-sorted
+       (bottom-3)
        (multiply-them))]
-  part-1)
+
+  [part-1 part-2])
