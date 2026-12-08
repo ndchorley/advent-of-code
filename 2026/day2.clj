@@ -1,10 +1,16 @@
 (defn prepend-red-waypoint [program]
-  (str/join ["r" program]))
+  (concat [\r] program))
+
+(defn as-vector [program]
+  (->>
+   (.toCharArray program)
+   (into [])))
 
 (defn read-program [file-name]
   (->>
    (read-lines file-name)
-   (first)))
+   (first)
+   (as-vector)))
 
 (defn pair-each-waypoint-with-the-next [program]
   (partition 2 1 program))
