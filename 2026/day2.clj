@@ -1,5 +1,7 @@
 (defn prepend-red-waypoint [program]
-  (concat [\r] program))
+  (->>
+   (concat [\r] program)
+   (into [])))
 
 (defn as-vector [program]
   (->>
