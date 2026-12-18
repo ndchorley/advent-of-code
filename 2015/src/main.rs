@@ -10,8 +10,8 @@ fn main() {
 
 fn final_floor_from(instructions: String) -> i32 {
     instructions
-            .chars()
-            .fold(0, next_floor)
+        .chars()
+        .fold(0, next_floor)
 }
 
 fn next_floor(current_floor: i32, direction: char) -> i32 {
