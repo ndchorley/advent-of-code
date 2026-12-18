@@ -1,11 +1,6 @@
-use std::{fs::File, io::{BufRead, BufReader, Lines}};
+use file::read_lines;
 
-fn read_lines(file_name: &str) -> Lines<BufReader<File>> {
-    let file = File::open(file_name).unwrap();
-    let reader = BufReader::new(file);
-
-    reader.lines()
-}
+mod file;
 
 fn main() {
     let instructions = read_lines("input").next().unwrap().unwrap();

@@ -1,0 +1,8 @@
+use std::{fs::File, io::{BufRead, BufReader, Lines}};
+
+pub fn read_lines(file_name: &str) -> Lines<BufReader<File>> {
+    let file = File::open(file_name).unwrap();
+    let reader = BufReader::new(file);
+
+    reader.lines()
+}
