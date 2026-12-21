@@ -3,7 +3,11 @@ use file::read_lines;
 mod file;
 
 fn main() {
-    let instructions = read_lines("input").next().unwrap().unwrap();
+    let instructions =
+        read_lines("input")
+            .next()
+            .unwrap()
+            .unwrap();
 
     println!("{}", final_floor_from(instructions));
 }
