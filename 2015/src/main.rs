@@ -1,6 +1,5 @@
-use file::read_lines;
+use advent_of_code::read_lines;
 
-mod file;
 
 fn main() {
     let instructions = instructions_in("input");
