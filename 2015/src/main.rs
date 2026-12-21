@@ -32,9 +32,8 @@ fn next_floor(current_floor: i32, direction: char) -> i32 {
 
 fn position_of_first_entry_to_basement(instructions: &String) -> i32 {
     fn recurse(current_floor: i32, mut indicies_and_instructions: std::str::CharIndices<'_>) -> i32 {
-        let (index, direction) = indicies_and_instructions.next().unwrap();
-        let position = index + 1;
-
+        let (position, direction) =
+            next_direction_with_its_position(&mut indicies_and_instructions);
         let next_floor = next_floor(current_floor, direction);
 
         if next_floor == -1 {
@@ -45,4 +44,11 @@ fn position_of_first_entry_to_basement(instructions: &String) -> i32 {
     }
 
     recurse(0, instructions.char_indices())
+}
+
+fn next_direction_with_its_position(indicies_and_instructions: &mut std::str::CharIndices<'_>) -> (usize, char) {
+    let (index, direction) = indicies_and_instructions.next().unwrap();
+    let position = index + 1;
+
+    (position, direction)
 }
