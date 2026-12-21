@@ -3,14 +3,17 @@ use file::read_lines;
 mod file;
 
 fn main() {
-    let instructions =
-        read_lines("input")
-            .next()
-            .unwrap()
-            .unwrap();
+    let instructions = instructions_in("input");
 
     println!("{}", final_floor_from(&instructions));
     println!("{}", position_of_first_entry_to_basement(&instructions))
+}
+
+fn instructions_in(file_name: &str) -> String {
+    read_lines(file_name)
+        .next()
+        .unwrap()
+        .unwrap()
 }
 
 fn final_floor_from(instructions: &String) -> i32 {
