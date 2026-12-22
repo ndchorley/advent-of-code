@@ -6,3 +6,7 @@ pub fn read_lines(file_name: &str) -> Lines<BufReader<File>> {
 
     reader.lines()
 }
+
+pub fn to_int(int_string: &str) -> u32 {
+    u32::from_str_radix(int_string, 10).unwrap()
+}
