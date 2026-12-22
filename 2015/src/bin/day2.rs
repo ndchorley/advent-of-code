@@ -21,9 +21,9 @@ fn to_dimensions(result: Result<String, std::io::Error>) -> Dimensions {
     let dimensions_as_strings: Vec<&str> = line.split('x').collect();
 
     Dimensions {
-        length: to_int(dimensions_as_strings.get(0).unwrap()),
-        width: to_int(dimensions_as_strings.get(1).unwrap()),
-        height: to_int(dimensions_as_strings.get(2).unwrap())
+        length: to_int(dimensions_as_strings[0]),
+        width: to_int(dimensions_as_strings[1]),
+        height: to_int(dimensions_as_strings[2])
     }
 }
 
