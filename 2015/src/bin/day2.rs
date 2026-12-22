@@ -34,12 +34,13 @@ fn to_surface_area_with_slack(dimensions: Dimensions) -> u32 {
         dimensions.width * dimensions.length
     ];
 
-    let surface_area =
-        side_areas
-            .into_iter()
-            .fold(0, |total, side_area| { total + 2 * side_area });
-    
     let slack = side_areas.into_iter().min().unwrap();
 
-    surface_area + slack
+    surface_area(side_areas) + slack
+}
+
+fn surface_area(side_areas: [u32; 3]) -> u32 {
+    side_areas
+        .into_iter()
+        .fold(0, |total, side_area| { total + 2 * side_area })
 }
