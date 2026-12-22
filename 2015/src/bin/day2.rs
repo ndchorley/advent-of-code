@@ -1,14 +1,11 @@
 use advent_of_code::{read_lines, to_int};
 
 fn main() {
-   let total_area_required =
+   let total_area_required: u32 =
     read_lines("input")
         .map(to_dimensions)
         .map(to_surface_area_with_slack)
-        .fold(
-            0,
-            |total, surface_area_with_slack| { total + surface_area_with_slack }
-        );
+        .sum();
 
     println!("{}", total_area_required)
 }
