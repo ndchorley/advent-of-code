@@ -1,11 +1,12 @@
 use advent_of_code::{read_lines, to_int};
 
 fn main() {
-   let total_area_required: u32 =
-    read_lines("input")
-        .map(to_dimensions)
-        .map(to_surface_area_with_slack)
-        .sum();
+    let present_dimensions = read_lines("input").map(to_dimensions);
+
+    let total_area_required: u32 =
+        present_dimensions
+            .map(to_surface_area_with_slack)
+            .sum();
 
     println!("{}", total_area_required)
 }
