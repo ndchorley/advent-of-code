@@ -38,8 +38,9 @@ fn to_surface_area_with_slack(dimensions: Dimensions) -> u32 {
     surface_area(side_areas) + slack(side_areas)
 }
 
-fn slack(side_areas: [u32; 3]) -> u32 {
-    side_areas.into_iter().min().unwrap()
+fn slack(mut side_areas: [u32; 3]) -> u32 {
+    side_areas.sort();
+    side_areas[0]
 }
 
 fn surface_area(side_areas: [u32; 3]) -> u32 {
