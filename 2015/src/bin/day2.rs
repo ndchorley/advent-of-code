@@ -29,22 +29,24 @@ fn to_dimensions(result: Result<String, std::io::Error>) -> Dimensions {
 }
 
 fn to_surface_area_with_slack(dimensions: Dimensions) -> u32 {
-    let side_areas = [
+    let mut side_areas = [
         dimensions.width * dimensions.height,
         dimensions.length * dimensions.height,
         dimensions.width * dimensions.length
     ];
 
-    surface_area(side_areas) + slack(side_areas)
-}
+    let surface_area =
+        side_areas
+            .into_iter()
+            .fold(
+                0,
+                |total, side_area| { total + 2 * side_area }
+            );
+    
+    let slack = {
+        side_areas.sort();
+        side_areas[0]
+    };
 
-fn slack(mut side_areas: [u32; 3]) -> u32 {
-    side_areas.sort();
-    side_areas[0]
-}
-
-fn surface_area(side_areas: [u32; 3]) -> u32 {
-    side_areas
-        .into_iter()
-        .fold(0, |total, side_area| { total + 2 * side_area })
+    surface_area + slack
 }
