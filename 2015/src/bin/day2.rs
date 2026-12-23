@@ -1,7 +1,11 @@
 use advent_of_code::{read_lines, to_int};
 
 fn main() {
-    let present_dimensions = read_lines("input").map(to_dimensions);
+    let lines = read_lines("input");
+    let present_dimensions =
+        lines
+            .iter()
+            .map(to_dimensions);
 
     let total_area_required: u32 =
         present_dimensions
@@ -17,8 +21,7 @@ struct Dimensions {
     height: u32
 }
 
-fn to_dimensions(result: Result<String, std::io::Error>) -> Dimensions {
-    let line = result.unwrap();
+fn to_dimensions(line: &String) -> Dimensions {
     let dimensions_as_strings: Vec<&str> = line.split('x').collect();
 
     Dimensions {

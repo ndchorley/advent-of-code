@@ -9,9 +9,9 @@ fn main() {
 
 fn instructions_in(file_name: &str) -> String {
     read_lines(file_name)
-        .next()
+        .first()
         .unwrap()
-        .unwrap()
+        .to_string()
 }
 
 fn final_floor_from(instructions: &String) -> i32 {
