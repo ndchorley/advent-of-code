@@ -1,12 +1,7 @@
 use advent_of_code::{read_lines, to_int};
 
 fn main() {
-    let lines = read_lines("input");
-    let present_dimensions: Vec<Dimensions> =
-        lines
-            .iter()
-            .map(to_dimensions)
-            .collect();
+    let present_dimensions = present_dimensions_in("input");
 
     let total_area_required: u32 =
         present_dimensions
@@ -15,6 +10,13 @@ fn main() {
             .sum();
 
     println!("{}", total_area_required)
+}
+
+fn present_dimensions_in(file_name: &str) -> Vec<Dimensions> {
+    read_lines(file_name)
+        .iter()
+        .map(to_dimensions)
+        .collect()
 }
 
 struct Dimensions {
