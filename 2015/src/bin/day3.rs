@@ -64,8 +64,5 @@ fn next_position(current_position: (i32, i32), r#move: &Move) -> (i32, i32) {
             West => (-1, 0),
         };
             
-    let next_position =
-        (x + delta_x , y+ delta_y);
-
-    next_position
+    (x + delta_x , y + delta_y)
 }
