@@ -3,13 +3,14 @@ use advent_of_code::{read_lines, to_int};
 fn main() {
     let present_dimensions = present_dimensions_in("input");
 
-    let total_area_required: u32 =
-        present_dimensions
-            .iter()
-            .map(to_surface_area_with_slack)
-            .sum();
+    println!("{}", total_area_required(present_dimensions))
+}
 
-    println!("{}", total_area_required)
+fn total_area_required(present_dimensions: Vec<Dimensions>) -> u32 {
+    present_dimensions
+        .iter()
+        .map(to_surface_area_with_slack)
+        .sum()
 }
 
 fn present_dimensions_in(file_name: &str) -> Vec<Dimensions> {
