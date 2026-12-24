@@ -2,13 +2,15 @@ use advent_of_code::{read_lines, to_int};
 
 fn main() {
     let lines = read_lines("input");
-    let present_dimensions =
+    let present_dimensions: Vec<Dimensions> =
         lines
             .iter()
-            .map(to_dimensions);
+            .map(to_dimensions)
+            .collect();
 
     let total_area_required: u32 =
         present_dimensions
+            .iter()
             .map(to_surface_area_with_slack)
             .sum();
 
@@ -31,7 +33,7 @@ fn to_dimensions(line: &String) -> Dimensions {
     }
 }
 
-fn to_surface_area_with_slack(dimensions: Dimensions) -> u32 {
+fn to_surface_area_with_slack(dimensions: &Dimensions) -> u32 {
     let mut side_areas = [
         dimensions.width * dimensions.height,
         dimensions.length * dimensions.height,
