@@ -3,10 +3,10 @@ use advent_of_code::{read_lines, to_int};
 fn main() {
     let present_dimensions = present_dimensions_in("input");
 
-    println!("{}", total_area_required(present_dimensions))
+    println!("{}", total_area_required(&present_dimensions))
 }
 
-fn total_area_required(present_dimensions: Vec<Dimensions>) -> u32 {
+fn total_area_required(present_dimensions: &Vec<Dimensions>) -> u32 {
     present_dimensions
         .iter()
         .map(to_surface_area_with_slack)
