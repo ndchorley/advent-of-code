@@ -43,18 +43,7 @@ fn number_of_houses_visited(moves: &Vec<Move>) -> usize {
         .fold(
             (0, 0),
             |current_position, r#move| {
-                let (x, y) = current_position;
-
-                let delta_x_delta_y =
-                    match r#move {
-                        North => (0, 1),
-                        South => (0, -1),
-                        East => (1, 0),
-                        West => (-1, 0),
-                    };
-            
-                let next_position =
-                    (x + delta_x_delta_y.0, y + delta_x_delta_y.1);
+                let next_position = next_position(current_position, r#move);
 
                 house_positions.insert(next_position);
                 next_position
@@ -62,4 +51,21 @@ fn number_of_houses_visited(moves: &Vec<Move>) -> usize {
         );
 
     house_positions.len()
+}
+
+fn next_position(current_position: (i32, i32), r#move: &Move) -> (i32, i32) {
+    let (x, y) = current_position;
+
+    let delta_x_delta_y =
+        match r#move {
+            North => (0, 1),
+            South => (0, -1),
+            East => (1, 0),
+            West => (-1, 0),
+        };
+            
+    let next_position =
+        (x + delta_x_delta_y.0, y + delta_x_delta_y.1);
+
+    next_position
 }
