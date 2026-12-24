@@ -3,7 +3,8 @@ use advent_of_code::{read_lines, to_int};
 fn main() {
     let present_dimensions = present_dimensions_in("input");
 
-    println!("{}", total_area_required(&present_dimensions))
+    println!("{}", total_area_required(&present_dimensions));
+    println!("{}", total_length_of_ribbon_required(&present_dimensions))
 }
 
 fn total_area_required(present_dimensions: &Vec<Dimensions>) -> u32 {
@@ -57,4 +58,29 @@ fn to_surface_area_with_slack(dimensions: &Dimensions) -> u32 {
     };
 
     surface_area + slack
+}
+
+fn total_length_of_ribbon_required(dimensions: &Vec<Dimensions>) -> u32 {
+    dimensions
+        .iter()
+        .map(to_ribbon_length)
+        .sum()
+}
+
+fn to_ribbon_length(dimensions: &Dimensions) -> u32 {
+    let mut side_perimeters = [
+        2 * dimensions.length + 2 * dimensions.height,
+        2 * dimensions.length + 2 * dimensions.width,
+        2 * dimensions.width + 2 * dimensions.height
+    ];
+
+    let smallest_perimeter = {
+        side_perimeters.sort();
+        side_perimeters[0]
+    };
+
+    let volume =
+        dimensions.length * dimensions.width * dimensions.height;
+    
+    smallest_perimeter + volume
 }
