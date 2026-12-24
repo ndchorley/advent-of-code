@@ -7,18 +7,18 @@ fn main() {
     println!("{}", total_length_of_ribbon_required(&present_dimensions))
 }
 
-fn total_area_required(present_dimensions: &Vec<Dimensions>) -> u32 {
-    present_dimensions
-        .iter()
-        .map(to_surface_area_with_slack)
-        .sum()
-}
-
 fn present_dimensions_in(file_name: &str) -> Vec<Dimensions> {
     read_lines(file_name)
         .iter()
         .map(to_dimensions)
         .collect()
+}
+
+fn total_area_required(present_dimensions: &Vec<Dimensions>) -> u32 {
+    present_dimensions
+        .iter()
+        .map(to_surface_area_with_slack)
+        .sum()
 }
 
 struct Dimensions {
