@@ -56,7 +56,7 @@ fn number_of_houses_visited(moves: &Vec<Move>) -> usize {
 fn next_position(current_position: (i32, i32), r#move: &Move) -> (i32, i32) {
     let (x, y) = current_position;
 
-    let delta_x_delta_y =
+    let (delta_x, delta_y) =
         match r#move {
             North => (0, 1),
             South => (0, -1),
@@ -65,7 +65,7 @@ fn next_position(current_position: (i32, i32), r#move: &Move) -> (i32, i32) {
         };
             
     let next_position =
-        (x + delta_x_delta_y.0, y + delta_x_delta_y.1);
+        (x + delta_x , y+ delta_y);
 
     next_position
 }
