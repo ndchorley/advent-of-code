@@ -5,7 +5,7 @@ use crate::Move::*;
 
 fn main() {
     let moves = moves_in("input");
-    println!("{}", number_of_houses_visited(&moves))
+    println!("{}", houses_visited(&moves).len())
 }
 
 enum Move {
@@ -34,7 +34,7 @@ fn to_move(move_char: char) -> Move {
     }
 }
 
-fn number_of_houses_visited(moves: &Vec<Move>) -> usize {
+fn houses_visited(moves: &Vec<Move>) -> HashSet<(i32, i32)> {
     let mut house_positions = HashSet::new();
     house_positions.insert((0, 0));
 
@@ -50,7 +50,7 @@ fn number_of_houses_visited(moves: &Vec<Move>) -> usize {
             }
         );
 
-    house_positions.len()
+    house_positions
 }
 
 fn next_position(current_position: (i32, i32), r#move: &Move) -> (i32, i32) {
