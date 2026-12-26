@@ -63,11 +63,11 @@ fn houses_visited(moves: &Vec<Move>) -> HashSet<(i32, i32)> {
     house_positions
 }
 
-fn next_position(current_position: (i32, i32), r#move: &Move) -> (i32, i32) {
+fn next_position(current_position: (i32, i32), a_move: &Move) -> (i32, i32) {
     let (x, y) = current_position;
 
     let (delta_x, delta_y) =
-        match r#move {
+        match a_move {
             North => (0, 1),
             South => (0, -1),
             East => (1, 0),
