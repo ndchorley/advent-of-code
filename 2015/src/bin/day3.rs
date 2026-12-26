@@ -4,10 +4,20 @@ use advent_of_code::read_lines;
 use crate::Move::*;
 
 fn main() {
-    let moves = moves_in("input");
-    println!("{}", houses_visited(&moves).len())
+    let all_moves = moves_in("input");
+
+    println!("{}", houses_visited(&all_moves).len());
+
+    let (santas_moves, robo_santas_moves) =
+        separate_moves_for_santa_and_robo_santa(&all_moves);
+
+    let santas_visits = houses_visited(&santas_moves);
+    let robo_santas_visits = houses_visited(&robo_santas_moves);
+    let unique_houses_visited = santas_visits.union(&robo_santas_visits);
+    println!("{}", unique_houses_visited.count())
 }
 
+#[derive(Debug, Clone, Copy)]
 enum Move {
     North,
     South,
@@ -65,4 +75,19 @@ fn next_position(current_position: (i32, i32), r#move: &Move) -> (i32, i32) {
         };
             
     (x + delta_x , y + delta_y)
+}
+
+fn separate_moves_for_santa_and_robo_santa(all_moves: &[Move]) -> (Vec<Move>, Vec<Move>) {
+    let mut santas_moves = Vec::new();
+    let mut robo_santas_moves = Vec::new();
+
+    for (index, a_move) in all_moves.iter().enumerate() {
+        if index % 2 == 0 { 
+            santas_moves.push(*a_move); 
+        } else {
+            robo_santas_moves.push(*a_move);
+        }
+    };
+
+    (santas_moves, robo_santas_moves)
 }
